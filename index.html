@@ -13,14 +13,14 @@ html,body{margin:0;height:100%;background:#0b6b3a;overflow:hidden;font-family:sy
 @media(prefers-reduced-motion:no-preference){#s img{animation:b 1.3s ease-in-out infinite}}@keyframes b{50%{transform:scale(1.05)}}
 </style></head><body>
 <iframe id="f" title="Theka Hub"></iframe>
-<div id="s"><img src="icon-512.png" alt="صيدلية ثقة"><p id="t">بيفتح...</p><button id="r" type="button" hidden>جرب تاني</button><a id="a" hidden>افتح السيستم من غير الأيقونة</a></div>
+<div id="s"><img src="icon-512.png" alt="صيدلية ثقة"><p id="t">أهلا وسهلا ❤️</p><button id="r" type="button" hidden>جرب تاني</button><a id="a" hidden>افتح السيستم من غير الأيقونة</a></div>
 <script>
 (function(){
   /* لينك السيستم مش مكتوب هنا. بييجي مع اللينك اللي الإدارة بتبعته، وبيتراجع بالبصمة دي */
   var SUM='a18312fde580de7cecd3663393b85185f681f0f3b350957b9d500db1a2188486',HUB='';
   var f=document.getElementById('f'),s=document.getElementById('s'),t=document.getElementById('t'),r=document.getElementById('r'),a=document.getElementById('a'),w=0,up=0;
   function done(){up=1;clearTimeout(w);s.classList.add('off')}
-  function load(){up=0;a.hidden=true;s.classList.remove('off');r.hidden=true;t.textContent='بيفتح...';f.src=HUB;clearTimeout(w);
+  function load(){up=0;a.hidden=true;s.classList.remove('off');r.hidden=true;t.textContent='أهلا وسهلا ❤️';f.src=HUB;clearTimeout(w);
     w=setTimeout(function(){t.textContent=navigator.onLine===false?'مفيش نت. شغل النت وجرب تاني.':'النت بطيء شوية، لسه بيفتح...';r.hidden=false;a.href=HUB;a.hidden=false},12000)}
   r.onclick=load;
   /* الدخول المحفوظ: بيتخزن هنا، وبيتبعت لصفحة السيستم اللي جوه الصفحة دي بس */
