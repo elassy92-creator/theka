@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Theka Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b6b3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Theka Hub"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#0b6b3a;overflow:hidden;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+#f{position:fixed;top:env(safe-area-inset-top);left:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fff}
+#s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#0b6b3a;color:#fff;text-align:center;font-size:20px;font-weight:700;padding:20px;transition:opacity .35s}
+#s img{width:min(230px,58vw);border-radius:26px}#s p{margin:0;line-height:1.7}#s.off{opacity:0;pointer-events:none}
+#s button{font:inherit;border:0;border-radius:12px;padding:12px 30px;background:#fff;color:#07502b}#s a{color:#fff}[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){#s img{animation:b 1.3s ease-in-out infinite}}@keyframes b{50%{transform:scale(1.05)}}
+</style></head><body>
+<iframe id="f" title="Theka Hub"></iframe>
+<div id="s"><img src="icon-512.png" alt="صيدلية ثقة"><p id="t">بيفتح...</p><button id="r" type="button" hidden>جرب تاني</button><a id="a" hidden>افتح السيستم من غير الأيقونة</a></div>
+<script>
+(function(){
+  /* لينك السيستم مش مكتوب هنا. بييجي مع اللينك اللي الإدارة بتبعته، وبيتراجع بالبصمة دي */
+  var SUM='a18312fde580de7cecd3663393b85185f681f0f3b350957b9d500db1a2188486',HUB='';
+  var f=document.getElementById('f'),s=document.getElementById('s'),t=document.getElementById('t'),r=document.getElementById('r'),a=document.getElementById('a'),w=0,up=0;
+  function done(){up=1;clearTimeout(w);s.classList.add('off')}
+  function load(){up=0;a.hidden=true;s.classList.remove('off');r.hidden=true;t.textContent='بيفتح...';f.src=HUB;clearTimeout(w);
+    w=setTimeout(function(){t.textContent=navigator.onLine===false?'مفيش نت. شغل النت وجرب تاني.':'النت بطيء شوية، لسه بيفتح...';r.hidden=false;a.href=HUB;a.hidden=false},12000)}
+  r.onclick=load;
+  /* الدخول المحفوظ: بيتخزن هنا، وبيتبعت لصفحة السيستم اللي جوه الصفحة دي بس */
+  addEventListener('message',function(e){var d=e.data;
+    if(!d||typeof d!=='object'||!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)||!e.source||e.source===window||e.source.top!==window)return;
+    if(d.theka==='get'){done();var v=null;try{v=localStorage.getItem('theka-tok')}catch(x){}e.source.postMessage({theka:'tok',v:v},e.origin)}
+    else if(d.theka==='set')try{typeof d.v==='string'&&d.v.length<2000?localStorage.setItem('theka-tok',d.v):localStorage.removeItem('theka-tok')}catch(x){}
+  });
+  // الآيفون بيحفظ اللينك كامل في الأيقونة، والأندرويد بياخد بيانات الأيقونة من الملف ده
+  if(!(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)){var l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l)}
+  function bad(){t.textContent='افتح اللينك الكامل اللي وصلك من إدارة الصيدلية.'}
+  function start(k,again){if(!/^[\w-]{20,120}$/.test(k||''))return again?start(saved()):bad();
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+      if(h!==SUM)return again?start(saved()):bad();try{localStorage.setItem('theka-k',k)}catch(x){}HUB='https://script.google.com/macros/s/'+k+'/exec';load()})}
+  function saved(){try{return localStorage.getItem('theka-k')}catch(x){return''}}
+  start((/[#&]k=([\w-]+)/.exec(location.hash)||[])[1],true);
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(x){}
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script></body></html>
